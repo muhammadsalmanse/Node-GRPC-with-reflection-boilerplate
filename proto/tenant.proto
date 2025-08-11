@@ -1,0 +1,148 @@
+syntax = "proto3";
+
+package tenant;
+
+import "common.proto";
+
+option go_package = "github.com/ocean-pulse/tenant";
+
+// Tenant service definition
+service TenantService {
+  // Get tenant by ID
+  rpc GetTenant(GetTenantRequest) returns (GetTenantResponse);
+  
+  // Create new tenant
+  rpc CreateTenant(CreateTenantRequest) returns (CreateTenantResponse);
+  
+  // Update tenant
+  rpc UpdateTenant(UpdateTenantRequest) returns (UpdateTenantResponse);
+  
+  // Delete tenant
+  rpc DeleteTenant(DeleteTenantRequest) returns (DeleteTenantResponse);
+  
+  // List tenants with pagination
+  rpc ListTenants(ListTenantsRequest) returns (ListTenantsResponse);
+  
+  // Get tenant database connection
+  rpc GetTenantDatabase(GetTenantDatabaseRequest) returns (GetTenantDatabaseResponse);
+  
+  // Initialize tenant database
+  rpc InitializeTenantDatabase(InitializeTenantDatabaseRequest) returns (InitializeTenantDatabaseResponse);
+  
+  // Migrate tenant database
+  rpc MigrateTenantDatabase(MigrateTenantDatabaseRequest) returns (MigrateTenantDatabaseResponse);
+  
+  // Health check
+  rpc HealthCheck(common.HealthCheckRequest) returns (common.HealthCheckResponse);
+}
+
+// Get tenant request
+message GetTenantRequest {
+  string tenant_id = 1;
+}
+
+// Get tenant response
+message GetTenantResponse {
+  common.Response response = 1;
+  common.TenantInfo tenant = 2;
+}
+
+// Create tenant request
+message CreateTenantRequest {
+  string tenant_name = 1;
+  string database_url = 2;
+  map<string, string> configuration = 3;
+  map<string, string> metadata = 4;
+}
+
+// Create tenant response
+message CreateTenantResponse {
+  common.Response response = 1;
+  common.TenantInfo tenant = 2;
+}
+
+// Update tenant request
+message UpdateTenantRequest {
+  string tenant_id = 1;
+  string tenant_name = 2;
+  string database_url = 3;
+  bool is_active = 4;
+  map<string, string> configuration = 5;
+  map<string, string> metadata = 6;
+}
+
+// Update tenant response
+message UpdateTenantResponse {
+  common.Response response = 1;
+  common.TenantInfo tenant = 2;
+}
+
+// Delete tenant request
+message DeleteTenantRequest {
+  string tenant_id = 1;
+  bool cascade = 2; // Whether to delete associated data
+}
+
+// Delete tenant response
+message DeleteTenantResponse {
+  common.Response response = 1;
+}
+
+// List tenants request
+message ListTenantsRequest {
+  common.PaginationRequest pagination = 1;
+  string search = 2;
+  bool is_active = 3;
+}
+
+// List tenants response
+message ListTenantsResponse {
+  common.Response response = 1;
+  repeated common.TenantInfo tenants = 2;
+  common.PaginationResponse pagination = 3;
+}
+
+// Get tenant database request
+message GetTenantDatabaseRequest {
+  string tenant_id = 1;
+}
+
+// Get tenant database response
+message GetTenantDatabaseResponse {
+  common.Response response = 1;
+  string database_url = 2;
+  string connection_string = 3;
+  map<string, string> configuration = 4;
+}
+
+// Initialize tenant database request
+message InitializeTenantDatabaseRequest {
+  string tenant_id = 1;
+  bool run_migrations = 2;
+  bool seed_data = 3;
+}
+
+// Initialize tenant database response
+message InitializeTenantDatabaseResponse {
+  common.Response response = 1;
+  bool success = 2;
+  string message = 3;
+  map<string, string> details = 4;
+}
+
+// Migrate tenant database request
+message MigrateTenantDatabaseRequest {
+  string tenant_id = 1;
+  string target_version = 2;
+  bool force = 3;
+}
+
+// Migrate tenant database response
+message MigrateTenantDatabaseResponse {
+  common.Response response = 1;
+  bool success = 2;
+  string current_version = 3;
+  string target_version = 4;
+  string message = 5;
+  map<string, string> details = 6;
+} 

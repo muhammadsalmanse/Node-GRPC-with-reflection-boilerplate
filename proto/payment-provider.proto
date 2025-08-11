@@ -1,0 +1,109 @@
+syntax = "proto3";
+
+package payment_provider;
+
+import "common.proto";
+
+option go_package = "github.com/ocean-pulse/payment-provider";
+
+// Payment provider service definition
+service PaymentProviderService {
+  // Process payment
+  rpc ProcessPayment(ProcessPaymentRequest) returns (ProcessPaymentResponse);
+  
+  // Get payment status
+  rpc GetPaymentStatus(GetPaymentStatusRequest) returns (GetPaymentStatusResponse);
+  
+  // Refund payment
+  rpc RefundPayment(RefundPaymentRequest) returns (RefundPaymentResponse);
+  
+  // List payments
+  rpc ListPayments(ListPaymentsRequest) returns (ListPaymentsResponse);
+  
+  // Health check
+  rpc HealthCheck(common.HealthCheckRequest) returns (common.HealthCheckResponse);
+}
+
+// Process payment request
+message ProcessPaymentRequest {
+  string tenant_id = 1;
+  string user_id = 2;
+  double amount = 3;
+  string currency = 4;
+  string payment_method = 5;
+  string description = 6;
+  map<string, string> metadata = 7;
+}
+
+// Process payment response
+message ProcessPaymentResponse {
+  common.Response response = 1;
+  string payment_id = 2;
+  string status = 3;
+  string transaction_id = 4;
+  string created_at = 5;
+}
+
+// Get payment status request
+message GetPaymentStatusRequest {
+  string payment_id = 1;
+  string tenant_id = 2;
+}
+
+// Get payment status response
+message GetPaymentStatusResponse {
+  common.Response response = 1;
+  string payment_id = 2;
+  string status = 3;
+  double amount = 4;
+  string currency = 5;
+  string transaction_id = 6;
+  string created_at = 7;
+  string updated_at = 8;
+}
+
+// Refund payment request
+message RefundPaymentRequest {
+  string payment_id = 1;
+  string tenant_id = 2;
+  double amount = 3;
+  string reason = 4;
+}
+
+// Refund payment response
+message RefundPaymentResponse {
+  common.Response response = 1;
+  string refund_id = 2;
+  string status = 3;
+  string created_at = 4;
+}
+
+// List payments request
+message ListPaymentsRequest {
+  string tenant_id = 1;
+  string user_id = 2;
+  common.PaginationRequest pagination = 3;
+  string status = 4;
+  string start_date = 5;
+  string end_date = 6;
+}
+
+// List payments response
+message ListPaymentsResponse {
+  common.Response response = 1;
+  repeated PaymentInfo payments = 2;
+  common.PaginationResponse pagination = 3;
+}
+
+// Payment information
+message PaymentInfo {
+  string payment_id = 1;
+  string user_id = 2;
+  double amount = 3;
+  string currency = 4;
+  string status = 5;
+  string payment_method = 6;
+  string transaction_id = 7;
+  string created_at = 8;
+  string updated_at = 9;
+} 

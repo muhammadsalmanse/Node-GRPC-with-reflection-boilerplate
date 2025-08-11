@@ -1,0 +1,241 @@
+syntax = "proto3";
+
+package rbac;
+
+import "common.proto";
+
+option go_package = "github.com/ocean-pulse/rbac";
+
+// RBAC service definition
+service RbacService {
+  // Get user permissions
+  rpc GetUserPermissions(GetUserPermissionsRequest) returns (GetUserPermissionsResponse);
+  
+  // Check user permission
+  rpc CheckUserPermission(CheckUserPermissionRequest) returns (CheckUserPermissionResponse);
+  
+  // Assign role to user
+  rpc AssignRoleToUser(AssignRoleToUserRequest) returns (AssignRoleToUserResponse);
+  
+  // Remove role from user
+  rpc RemoveRoleFromUser(RemoveRoleFromUserRequest) returns (RemoveRoleFromUserResponse);
+  
+  // Create role
+  rpc CreateRole(CreateRoleRequest) returns (CreateRoleResponse);
+  
+  // Update role
+  rpc UpdateRole(UpdateRoleRequest) returns (UpdateRoleResponse);
+  
+  // Delete role
+  rpc DeleteRole(DeleteRoleRequest) returns (DeleteRoleResponse);
+  
+  // List roles
+  rpc ListRoles(ListRolesRequest) returns (ListRolesResponse);
+  
+  // Create permission
+  rpc CreatePermission(CreatePermissionRequest) returns (CreatePermissionResponse);
+  
+  // Update permission
+  rpc UpdatePermission(UpdatePermissionRequest) returns (UpdatePermissionResponse);
+  
+  // Delete permission
+  rpc DeletePermission(DeletePermissionRequest) returns (DeletePermissionResponse);
+  
+  // List permissions
+  rpc ListPermissions(ListPermissionsRequest) returns (ListPermissionsResponse);
+  
+  // Health check
+  rpc HealthCheck(common.HealthCheckRequest) returns (common.HealthCheckResponse);
+}
+
+// Get user permissions request
+message GetUserPermissionsRequest {
+  string user_id = 1;
+  string tenant_id = 2;
+}
+
+// Get user permissions response
+message GetUserPermissionsResponse {
+  common.Response response = 1;
+  repeated string roles = 2;
+  repeated string permissions = 3;
+  map<string, string> metadata = 4;
+}
+
+// Check user permission request
+message CheckUserPermissionRequest {
+  string user_id = 1;
+  string tenant_id = 2;
+  string permission = 3;
+  string resource = 4;
+  string resource_id = 5;
+}
+
+// Check user permission response
+message CheckUserPermissionResponse {
+  common.Response response = 1;
+  bool has_permission = 2;
+  string reason = 3;
+}
+
+// Assign role to user request
+message AssignRoleToUserRequest {
+  string user_id = 1;
+  string role_id = 2;
+  string tenant_id = 3;
+}
+
+// Assign role to user response
+message AssignRoleToUserResponse {
+  common.Response response = 1;
+}
+
+// Remove role from user request
+message RemoveRoleFromUserRequest {
+  string user_id = 1;
+  string role_id = 2;
+  string tenant_id = 3;
+}
+
+// Remove role from user response
+message RemoveRoleFromUserResponse {
+  common.Response response = 1;
+}
+
+// Create role request
+message CreateRoleRequest {
+  string tenant_id = 1;
+  string name = 2;
+  string description = 3;
+  repeated string permissions = 4;
+  map<string, string> metadata = 5;
+}
+
+// Create role response
+message CreateRoleResponse {
+  common.Response response = 1;
+  RoleInfo role = 2;
+}
+
+// Update role request
+message UpdateRoleRequest {
+  string role_id = 1;
+  string tenant_id = 2;
+  string name = 3;
+  string description = 4;
+  repeated string permissions = 5;
+  map<string, string> metadata = 6;
+}
+
+// Update role response
+message UpdateRoleResponse {
+  common.Response response = 1;
+  RoleInfo role = 2;
+}
+
+// Delete role request
+message DeleteRoleRequest {
+  string role_id = 1;
+  string tenant_id = 2;
+}
+
+// Delete role response
+message DeleteRoleResponse {
+  common.Response response = 1;
+}
+
+// List roles request
+message ListRolesRequest {
+  string tenant_id = 1;
+  common.PaginationRequest pagination = 2;
+  string search = 3;
+}
+
+// List roles response
+message ListRolesResponse {
+  common.Response response = 1;
+  repeated RoleInfo roles = 2;
+  common.PaginationResponse pagination = 3;
+}
+
+// Create permission request
+message CreatePermissionRequest {
+  string tenant_id = 1;
+  string name = 2;
+  string description = 3;
+  string resource = 4;
+  string action = 5;
+  map<string, string> metadata = 6;
+}
+
+// Create permission response
+message CreatePermissionResponse {
+  common.Response response = 1;
+  PermissionInfo permission = 2;
+}
+
+// Update permission request
+message UpdatePermissionRequest {
+  string permission_id = 1;
+  string tenant_id = 2;
+  string name = 3;
+  string description = 4;
+  string resource = 5;
+  string action = 6;
+  map<string, string> metadata = 7;
+}
+
+// Update permission response
+message UpdatePermissionResponse {
+  common.Response response = 1;
+  PermissionInfo permission = 2;
+}
+
+// Delete permission request
+message DeletePermissionRequest {
+  string permission_id = 1;
+  string tenant_id = 2;
+}
+
+// Delete permission response
+message DeletePermissionResponse {
+  common.Response response = 1;
+}
+
+// List permissions request
+message ListPermissionsRequest {
+  string tenant_id = 1;
+  common.PaginationRequest pagination = 2;
+  string search = 3;
+  string resource = 4;
+}
+
+// List permissions response
+message ListPermissionsResponse {
+  common.Response response = 1;
+  repeated PermissionInfo permissions = 2;
+  common.PaginationResponse pagination = 3;
+}
+
+// Role information
+message RoleInfo {
+  string role_id = 1;
+  string name = 2;
+  string description = 3;
+  repeated string permissions = 4;
+  string tenant_id = 5;
+  string created_at = 6;
+  string updated_at = 7;
+}
+
+// Permission information
+message PermissionInfo {
+  string permission_id = 1;
+  string name = 2;
+  string description = 3;
+  string resource = 4;
+  string action = 5;
+  string tenant_id = 6;
+  string created_at = 7;
+  string updated_at = 8;
+} 

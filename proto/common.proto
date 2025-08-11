@@ -1,0 +1,114 @@
+syntax = "proto3";
+
+package common;
+
+option go_package = "github.com/ocean-pulse/common";
+
+// Common response status
+enum Status {
+  STATUS_UNSPECIFIED = 0;
+  STATUS_SUCCESS = 1;
+  STATUS_ERROR = 2;
+  STATUS_NOT_FOUND = 3;
+  STATUS_UNAUTHORIZED = 4;
+  STATUS_FORBIDDEN = 5;
+  STATUS_BAD_REQUEST = 6;
+  STATUS_INTERNAL_ERROR = 7;
+}
+
+// Common response wrapper
+message Response {
+  bool success = 1;
+  string message = 2;
+  int32 code = 3;
+  map<string, string> metadata = 4;
+}
+
+// Pagination request
+message PaginationRequest {
+  int32 page = 1;
+  int32 limit = 2;
+  string sort_by = 3;
+  string sort_order = 4; // "asc" or "desc"
+}
+
+// Pagination response
+message PaginationResponse {
+  int32 current_page = 1;
+  int32 total_pages = 2;
+  int32 total_items = 3;
+  int32 items_per_page = 4;
+  bool has_next = 5;
+  bool has_previous = 6;
+}
+
+// Tenant information
+message TenantInfo {
+  string tenant_id = 1;
+  string tenant_name = 2;
+  string database_url = 3;
+  bool is_active = 4;
+  string created_at = 5;
+  string updated_at = 6;
+}
+
+// User information aligned with DB model returned by service
+message UserInfo {
+  string id = 1;
+  string email = 2;
+  string password = 3;
+  string firstName = 4;
+  string lastName = 5;
+  string roleId = 6;
+  string role = 7;
+  string status = 8;
+  bool emailVerified = 9;
+  string lastLoginAt = 10;
+  string createdAt = 11;
+  string updatedAt = 12;
+}
+
+
+// Health check request
+message HealthCheckRequest {
+  string service = 1;
+}
+
+// Health check response
+message HealthCheckResponse {
+  enum ServingStatus {
+    UNKNOWN = 0;
+    SERVING = 1;
+    NOT_SERVING = 2;
+    SERVICE_UNKNOWN = 3;
+  }
+  ServingStatus status = 1;
+  string message = 2;
+  map<string, string> details = 3;
+}
+
+// Audit log entry
+message AuditLogEntry {
+  string id = 1;
+  string user_id = 2;
+  string action = 3;
+  string resource = 4;
+  string resource_id = 5;
+  string tenant_id = 6;
+  string ip_address = 7;
+  string user_agent = 8;
+  map<string, string> metadata = 9;
+  string created_at = 10;
+}
+
+// Event message for inter-service communication
+message EventMessage {
+  string event_id = 1;
+  string event_type = 2;
+  string source_service = 3;
+  string target_service = 4;
+  string payload = 5; // JSON string
+  map<string, string> headers = 6;
+  string timestamp = 7;
+  string correlation_id = 8;
+} 

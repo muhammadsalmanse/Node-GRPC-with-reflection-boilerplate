@@ -1,0 +1,192 @@
+syntax = "proto3";
+
+package user;
+
+import "common.proto";
+
+option go_package = "github.com/ocean-pulse/user";
+
+// User service definition
+service UserService {
+  // Get user by ID
+  rpc GetUser(GetUserRequest) returns (GetUserResponse);
+  
+  // Get user by email
+  rpc GetUserByEmail(GetUserByEmailRequest) returns (GetUserResponse);
+  
+  // Create new user
+  rpc CreateUser(CreateUserRequest) returns (CreateUserResponse);
+  
+  // Update user
+  rpc UpdateUser(UpdateUserRequest) returns (UpdateUserResponse);
+  
+  // Delete user
+  rpc DeleteUser(DeleteUserRequest) returns (DeleteUserResponse);
+  
+  // List users with pagination
+  rpc ListUsers(ListUsersRequest) returns (ListUsersResponse);
+  
+  // Authenticate user
+  rpc AuthenticateUser(AuthenticateUserRequest) returns (AuthenticateUserResponse);
+  
+  // Change user password
+  rpc ChangePassword(ChangePasswordRequest) returns (ChangePasswordResponse);
+  
+  // Get user roles and permissions
+  rpc GetUserPermissions(GetUserPermissionsRequest) returns (GetUserPermissionsResponse);
+  
+  // Assign role to user
+  rpc AssignRole(AssignRoleRequest) returns (AssignRoleResponse);
+  
+  // Remove role from user
+  rpc RemoveRole(RemoveRoleRequest) returns (RemoveRoleResponse);
+  
+  // Health check
+  rpc HealthCheck(common.HealthCheckRequest) returns (common.HealthCheckResponse);
+}
+
+// Get user request
+message GetUserRequest {
+  string user_id = 1;
+  string tenant_id = 2;
+}
+
+// Get user response
+message GetUserResponse {
+  common.Response response = 1;
+  common.UserInfo user = 2;
+}
+
+// Get user by email request
+message GetUserByEmailRequest {
+  string email = 1;
+  string tenant_id = 2;
+}
+
+// Create user request
+message CreateUserRequest {
+  string email = 1;
+  string username = 2;
+  string full_name = 3;
+  string password = 4;
+  string tenant_id = 5;
+  repeated string roles = 6;
+  map<string, string> metadata = 7;
+}
+
+// Create user response
+message CreateUserResponse {
+  common.Response response = 1;
+  common.UserInfo user = 2;
+}
+
+// Update user request
+message UpdateUserRequest {
+  string user_id = 1;
+  string tenant_id = 2;
+  string email = 3;
+  string username = 4;
+  string full_name = 5;
+  bool is_active = 6;
+  repeated string roles = 7;
+  map<string, string> metadata = 8;
+}
+
+// Update user response
+message UpdateUserResponse {
+  common.Response response = 1;
+  common.UserInfo user = 2;
+}
+
+// Delete user request
+message DeleteUserRequest {
+  string user_id = 1;
+  string tenant_id = 2;
+}
+
+// Delete user response
+message DeleteUserResponse {
+  common.Response response = 1;
+}
+
+// List users request
+message ListUsersRequest {
+  string tenant_id = 1;
+  common.PaginationRequest pagination = 2;
+  string search = 3;
+  repeated string roles = 4;
+  bool is_active = 5;
+}
+
+// List users response
+message ListUsersResponse {
+  common.Response response = 1;
+  repeated common.UserInfo users = 2;
+  common.PaginationResponse pagination = 3;
+}
+
+// Authenticate user request
+message AuthenticateUserRequest {
+  string email = 1;
+  string password = 2;
+  string tenant_id = 3;
+}
+
+// Authenticate user response
+message AuthenticateUserResponse {
+  common.Response response = 1;
+  common.UserInfo user = 2;
+  string access_token = 3;
+  string refresh_token = 4;
+  int64 expires_in = 5;
+}
+
+// Change password request
+message ChangePasswordRequest {
+  string user_id = 1;
+  string tenant_id = 2;
+  string current_password = 3;
+  string new_password = 4;
+}
+
+// Change password response
+message ChangePasswordResponse {
+  common.Response response = 1;
+}
+
+// Get user permissions request
+message GetUserPermissionsRequest {
+  string user_id = 1;
+  string tenant_id = 2;
+}
+
+// Get user permissions response
+message GetUserPermissionsResponse {
+  common.Response response = 1;
+  repeated string roles = 2;
+  repeated string permissions = 3;
+}
+
+// Assign role request
+message AssignRoleRequest {
+  string user_id = 1;
+  string role_id = 2;
+  string tenant_id = 3;
+}
+
+// Assign role response
+message AssignRoleResponse {
+  common.Response response = 1;
+}
+
+// Remove role request
+message RemoveRoleRequest {
+  string user_id = 1;
+  string role_id = 2;
+  string tenant_id = 3;
+}
+
+// Remove role response
+message RemoveRoleResponse {
+  common.Response response = 1;
+} 
